@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spendly — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="orb orb-one"></div><div class="orb orb-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">₹</div><div><h1>Spendly</h1><p>Smart money, simpler life.</p></div></div>
+      <div class="top-actions"><span id="todayLabel"></span><button class="icon-btn" id="themeToggle" title="Toggle theme">☾</button></div>
+    </header>
+    <section class="hero"><div><span class="eyebrow">PERSONAL FINANCE DASHBOARD</span><h2>Take control of<br><span>every rupee.</span></h2><p>Track spending, set goals, and make better decisions with a clear view of your money.</p></div><div class="hero-art"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="coin">₹</div></div></section>
+    <section class="stats-grid">
+      <article class="stat-card balance"><div class="stat-icon">↗</div><div><p>Total balance</p><h3 id="balanceValue">₹0</h3><small id="balanceHint">Available this month</small></div></article>
+      <article class="stat-card income"><div class="stat-icon">↑</div><div><p>Income</p><h3 id="incomeValue">₹0</h3><small>Money coming in</small></div></article>
+      <article class="stat-card expense"><div class="stat-icon">↓</div><div><p>Expenses</p><h3 id="expenseValue">₹0</h3><small id="expenseHint">Money going out</small></div></article>
+      <article class="stat-card budget"><div class="stat-icon">◉</div><div><p>Budget left</p><h3 id="budgetValue">₹25,000</h3><div class="progress"><span id="budgetProgress"></span></div></div></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel chart-panel"><div class="panel-head"><div><h3>Spending overview</h3><p>Your activity for the last 7 days</p></div><select id="chartMode"><option value="expense">Expenses</option><option value="income">Income</option></select></div><div class="chart-wrap"><canvas id="spendingChart"></canvas></div></div>
+      <div class="panel add-panel"><div class="panel-head"><div><h3>Add transaction</h3><p>Keep your records up to date</p></div><span class="pulse-dot"></span></div><form id="transactionForm"><label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount<input id="amount" type="number" min="1" placeholder="e.g. 850" required></label><label>Description<input id="description" placeholder="What was it for?" required></label><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Salary</option><option>Other</option></select></label><button class="primary-btn" type="submit">Add transaction <span>→</span></button></form></div>
+    </section>
+    <section class="panel transactions-panel"><div class="panel-head"><div><h3>Recent transactions</h3><p id="transactionCount">Your latest money movements</p></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="income">Income</button><button class="filter" data-filter="expense">Expenses</button></div></div><div id="transactionList" class="transaction-list"></div></section>
+    <footer>Spendly <span>•</span> Built for better money habits</footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
